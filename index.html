@@ -1,1 +1,91 @@
 
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>НЕБО ПІД КОНТРОЛЕМ — Карта тривог</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #101827;
+      color: white;
+    }
+    header {
+      padding: 18px 20px;
+      background: #172438;
+      border-bottom: 1px solid #293b52;
+    }
+    h1 { margin: 0; font-size: 21px; }
+    header p { margin: 7px 0 0; color: #a9bad0; font-size: 13px; }
+    .status {
+      margin: 14px;
+      padding: 15px;
+      border-radius: 12px;
+      background: #243349;
+      text-align: center;
+    }
+    .status strong { display: block; font-size: 17px; }
+    .status span { display: block; margin-top: 6px; color: #a9bad0; font-size: 13px; }
+    #map {
+      height: calc(100vh - 190px);
+      min-height: 400px;
+      width: 100%;
+      background: #dce5ed;
+    }
+    footer {
+      padding: 12px;
+      text-align: center;
+      color: #8799ae;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🇺🇦 НЕБО ПІД КОНТРОЛЕМ</h1>
+    <p>Знаємо ситуацію. Дбаємо про безпеку.</p>
+  </header>
+
+  <div class="status">
+    <strong>🗺 Інтерактивна карта України</strong>
+    <span>Відображення актуальних тривог буде підключено окремо</span>
+  </div>
+
+  <div id="map"></div>
+
+  <footer>
+    Інформаційна карта. Не замінює офіційні сповіщення та сигнали повітряної тривоги.
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const map = L.map('map').setView([48.8, 31.2], 6);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+
+    L.marker([50.4501, 30.5234])
+      .addTo(map)
+      .bindPopup('Київ');
+
+    L.marker([49.8397, 24.0297])
+      .addTo(map)
+      .bindPopup('Львів');
+
+    L.marker([46.4825, 30.7233])
+      .addTo(map)
+      .bindPopup('Одеса');
+
+    L.marker([49.5535, 25.5948])
+      .addTo(map)
+      .bindPopup('Тернопіль');
+  </script>
+</body>
+</html>
+
